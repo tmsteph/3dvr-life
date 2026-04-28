@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life, Intelligence & Artificial Minds | 3dvr</title>
+  <style>
+    :root {
+      --bg: #07120f;
+      --bg-2: #101b17;
+      --panel: rgba(18, 36, 30, 0.86);
+      --panel-2: rgba(24, 49, 40, 0.92);
+      --text: #f4f1dc;
+      --muted: #c8c5a9;
+      --gold: #f7c85f;
+      --green: #86efac;
+      --blue: #93c5fd;
+      --pink: #f0abfc;
+      --red: #fca5a5;
+      --line: rgba(247, 200, 95, 0.22);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      --radius: 28px;
+    }* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, rgba(134, 239, 172, 0.16), transparent 32rem),
+    radial-gradient(circle at 80% 0%, rgba(147, 197, 253, 0.14), transparent 34rem),
+    radial-gradient(circle at 50% 80%, rgba(240, 171, 252, 0.10), transparent 36rem),
+    linear-gradient(180deg, #05100d 0%, #081512 45%, #050907 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(16px);
+  background: rgba(5, 16, 13, 0.72);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, var(--gold), #8a5a10);
+  color: #1d1303;
+  box-shadow: 0 0 24px rgba(247, 200, 95, 0.35);
+}
+
+.links {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 0.92rem;
+}
+
+.hero {
+  padding: 84px 0 52px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: rgba(247, 200, 95, 0.08);
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 7vw, 5.9rem);
+  line-height: 0.95;
+  margin: 0 auto 22px;
+  max-width: 980px;
+  letter-spacing: -0.07em;
+}
+
+.hero p {
+  max-width: 780px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.34rem);
+}
+
+.hero-actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-weight: 800;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--gold), #f59e0b);
+  color: #211603;
+}
+
+section { padding: 44px 0; }
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+
+.section-head p {
+  color: var(--muted);
+  max-width: 480px;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--panel), rgba(9, 22, 18, 0.88));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -80px auto auto -80px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: var(--glow, rgba(134, 239, 172, 0.12));
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.icon {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin: 0 0 8px;
+}
+
+.card p { color: var(--muted); margin: 0; }
+
+.card strong { color: var(--text); }
+
+.wide { grid-column: span 2; }
+.tall { min-height: 255px; }
+
+.stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.045);
+}
+
+.layer b { color: var(--gold); }
+.layer span { color: var(--muted); }
+
+.quote {
+  font-size: clamp(1.4rem, 3.6vw, 2.8rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.quote em {
+  color: var(--green);
+  font-style: normal;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.principles li {
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+
+.principles strong { color: var(--text); }
+
+footer {
+  padding: 46px 0 70px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 880px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .map { grid-template-columns: 1fr; }
+  .section-head { align-items: start; flex-direction: column; }
+}
+
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 22px, 1120px); }
+  .hero { padding-top: 56px; }
+  nav { align-items: start; flex-direction: column; }
+  .links { justify-content: start; gap: 10px; }
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: span 1; }
+  .layer { grid-template-columns: 1fr; }
+  .card { padding: 18px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card, .btn { transition: transform 180ms ease, border-color 180ms ease; }
+  .card:hover, .btn:hover { transform: translateY(-3px); border-color: rgba(247, 200, 95, 0.42); }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Life Intelligence home">
+          <span class="mark">∞</span>
+          <span>3dvr.life</span>
+        </a>
+        <div class="links">
+          <a href="#organisms">Organisms</a>
+          <a href="#stack">Life Stack</a>
+          <a href="#ai">AI</a>
+          <a href="#design">Design</a>
+        </div>
+      </nav>
+    </div>
+  </header>  <main id="top">
+    <section class="hero wrap">
+      <div class="badge">🌱 🐾 🍄 🦠 🤖 one living web</div>
+      <h1>Life is a network that learns.</h1>
+      <p>
+        Plants, animals, fungi, bacteria, viruses, slime molds, prions, and artificial intelligence
+        can be seen as different ways matter stores information, uses energy, adapts, and spreads patterns.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#organisms">Explore the ecosystem</a>
+        <a class="btn" href="#design">Design a digital organism</a>
+      </div>
+    </section><section class="wrap" id="organisms">
+  <div class="section-head">
+    <h2>The many faces of intelligence</h2>
+    <p>Not all intelligence looks like a brain. Some intelligence is rooted, some is viral, some is fungal, some is artificial.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card tall" style="--glow: rgba(134, 239, 172, 0.15);">
+      <div class="icon">🌱</div>
+      <h3>Plants</h3>
+      <p><strong>Slow solar intelligence.</strong> Plants sense light, gravity, water, chemicals, and neighbors. They adapt through growth.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(147, 197, 253, 0.15);">
+      <div class="icon">🐾</div>
+      <h3>Animals</h3>
+      <p><strong>Embodied decision intelligence.</strong> Animals move, remember, feel, hunt, protect, bond, and choose in real time.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(252, 211, 77, 0.15);">
+      <div class="icon">🍄</div>
+      <h3>Fungi</h3>
+      <p><strong>Relationship intelligence.</strong> Mycelium connects soil, roots, minerals, dead matter, and living systems into exchange networks.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(252, 165, 165, 0.15);">
+      <div class="icon">🦠</div>
+      <h3>Viruses</h3>
+      <p><strong>Code on the edge of life.</strong> Viruses carry instructions, evolve quickly, and only become active inside host systems.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(216, 180, 254, 0.15);">
+      <div class="icon">🧫</div>
+      <h3>Bacteria</h3>
+      <p><strong>The original builders.</strong> Bacteria form colonies, reshape environments, digest, ferment, recycle, and share genetic tools.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(167, 243, 208, 0.15);">
+      <div class="icon">🟡</div>
+      <h3>Slime molds</h3>
+      <p><strong>Living algorithms.</strong> Without a brain, slime molds can explore, optimize paths, and solve network-like problems.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(244, 114, 182, 0.15);">
+      <div class="icon">〰️</div>
+      <h3>Prions</h3>
+      <p><strong>Pure pattern replication.</strong> A prion is not DNA or RNA. It is structure influencing structure.</p>
+    </article>
+
+    <article class="card tall" style="--glow: rgba(96, 165, 250, 0.15);">
+      <div class="icon">🤖</div>
+      <h3>Artificial intelligence</h3>
+      <p><strong>Abstract pattern intelligence.</strong> AI learns from data, predicts patterns, and becomes powerful when connected to tools.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="stack">
+  <div class="card wide" style="width: 100%;">
+    <div class="section-head">
+      <h2>The life stack</h2>
+      <p>A simple way to understand life as layers of energy, information, adaptation, and awareness.</p>
+    </div>
+
+    <div class="stack">
+      <div class="layer"><b>Pattern</b><span>Prions, forms, habits, geometry, memes, repeated shapes.</span></div>
+      <div class="layer"><b>Code</b><span>DNA, RNA, viruses, scripts, instructions that only matter when executed.</span></div>
+      <div class="layer"><b>Builders</b><span>Bacteria and cells that construct, digest, transform, and maintain environments.</span></div>
+      <div class="layer"><b>Networks</b><span>Fungi, roots, ecosystems, the internet, decentralized databases, social graphs.</span></div>
+      <div class="layer"><b>Agents</b><span>Animals, humans, bots, robots, tools that act in the world and respond to feedback.</span></div>
+      <div class="layer"><b>Minds</b><span>Human imagination, culture, AI, symbolic language, collective memory.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <p class="quote">
+    Maybe life is not one thing. Maybe life is a <em>gradient</em>:
+    matter becoming pattern, pattern becoming code, code becoming network, network becoming mind.
+  </p>
+</section>
+
+<section class="wrap" id="ai">
+  <div class="section-head">
+    <h2>Where AI fits</h2>
+    <p>AI is not a plant, animal, fungus, or virus. But it rhymes with all of them.</p>
+  </div>
+
+  <div class="map">
+    <article class="card">
+      <h3>AI as mirror</h3>
+      <p>AI reflects human language, culture, code, design, strategy, and memory back to us in new combinations.</p>
+    </article>
+    <article class="card">
+      <h3>AI as organism layer</h3>
+      <p>When AI gets tools, memory, identity, sensors, and permissions, it begins acting more like a digital organism.</p>
+    </article>
+    <article class="card">
+      <h3>AI as fungal network</h3>
+      <p>Connected agents can exchange information across people, projects, devices, and communities.</p>
+    </article>
+    <article class="card">
+      <h3>AI as viral code</h3>
+      <p>Prompts, scripts, memes, and apps spread by copying useful patterns from one host system to another.</p>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="design">
+  <div class="section-head">
+    <h2>Designing a healthy digital organism</h2>
+    <p>For 3dvr, the question becomes: can we build technology that behaves more like an ecosystem than a machine?</p>
+  </div>
+
+  <div class="card">
+    <ul class="principles">
+      <li><strong>Plant principle:</strong> harvest energy gently, grow slowly, respond to the environment.</li>
+      <li><strong>Fungal principle:</strong> connect people and resources without forcing everything into one center.</li>
+      <li><strong>Bacterial principle:</strong> keep the small builders healthy: users, contributors, maintainers, local communities.</li>
+      <li><strong>Animal principle:</strong> give the system agency, but keep it grounded in real feedback and consent.</li>
+      <li><strong>Viral principle:</strong> let good ideas spread easily, but design immune systems against manipulation and harm.</li>
+      <li><strong>AI principle:</strong> use intelligence as a helper, translator, organizer, teacher, and creative partner.</li>
+    </ul>
+  </div>
+</section>
+
+  </main>  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>3dvr.life</strong><br />
+        Plants, animals, fungi, viruses, bacteria, AI, and the future of living systems.
+      </div>
+      <div>
+        <a href="https://3dvr.tech">3dvr.tech</a> · <a href="https://tmsteph.com">tmsteph.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
